@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>إعدادات إضافة ضاد</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap');
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Cairo', 'Segoe UI', Arial, sans-serif;
+      background: #f0f4f8;
+      color: #1a2332;
+      min-height: 100vh;
+      direction: rtl;
+    }
+
+    /* ── Header ──────────────────────────────────────────── */
+    .header {
+      background: linear-gradient(135deg, #00897b 0%, #004d40 100%);
+      color: white;
+      padding: 24px 32px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      box-shadow: 0 4px 20px rgba(0,77,64,0.3);
+    }
+    .header-logo {
+      width: 52px; height: 52px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 28px; font-weight: 900;
+      backdrop-filter: blur(4px);
+    }
+    .header-title h1 { font-size: 22px; font-weight: 900; }
+    .header-title p { font-size: 13px; opacity: 0.8; margin-top: 2px; }
+    .header-version {
+      margin-right: auto;
+      background: rgba(255,255,255,0.15);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    /* ── Main layout ─────────────────────────────────────── */
+    .main {
+      max-width: 680px;
+      margin: 30px auto;
+      padding: 0 20px 60px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* ── Card ────────────────────────────────────────────── */
+    .card {
+      background: white;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+      border: 1px solid #e8edf2;
+      transition: box-shadow 0.2s;
+    }
+    .card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #004d40;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid #e0f2f1;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card-title .icon {
+      width: 30px; height: 30px;
+      background: #e0f2f1;
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px;
+    }
+
+    /* ── Setting Row ──────────────────────────────────────── */
+    .setting-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 14px 0;
+      border-bottom: 1px solid #f5f5f5;
+    }
+    .setting-row:last-child { border-bottom: none; padding-bottom: 0; }
+
+    .setting-info { flex: 1; }
+    .setting-label {
+      font-size: 14px;
+      font-weight: 600;
+      color: #1a2332;
+      margin-bottom: 3px;
+    }
+    .setting-desc {
+      font-size: 12px;
+      color: #7f8c9a;
+      line-height: 1.5;
+    }
+
+    /* ── Toggle Switch ────────────────────────────────────── */
+    .toggle-wrapper { flex-shrink: 0; padding-top: 2px; }
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 48px; height: 26px;
+    }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background: #d0d7de;
+      transition: 0.3s;
+      border-radius: 26px;
+    }
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 20px; width: 20px;
+      right: 3px; bottom: 3px;
+      background: white;
+      transition: 0.3s;
+      border-radius: 50%;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    }
+    input:checked + .slider { background: #00897b; }
+    input:checked + .slider:before { transform: translateX(-22px); }
+    input:disabled + .slider { opacity: 0.5; cursor: not-allowed; }
+
+    /* ── Select / Radio ───────────────────────────────────── */
+    .radio-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+    .radio-pill {
+      position: relative;
+    }
+    .radio-pill input[type="radio"] {
+      position: absolute;
+      opacity: 0;
+      width: 0; height: 0;
+    }
+    .radio-pill label {
+      display: block;
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 2px solid #e0e0e0;
+      background: #fafafa;
+      color: #555;
+      transition: all 0.15s;
+      user-select: none;
+    }
+    .radio-pill input[type="radio"]:checked + label {
+      background: #00897b;
+      color: white;
+      border-color: #00897b;
+    }
+    .radio-pill label:hover { border-color: #00897b; color: #00897b; }
+    .radio-pill input[type="radio"]:checked + label:hover { color: white; }
+
+    /* ── Master toggle warning ────────────────────────────── */
+    .disabled-overlay {
+      opacity: 0.45;
+      pointer-events: none;
+    }
+
+    /* ── Save bar ─────────────────────────────────────────── */
+    .save-bar {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      background: white;
+      padding: 14px 32px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 -4px 20px rgba(0,0,0,0.08);
+      border-top: 1px solid #eee;
+      z-index: 100;
+    }
+    .btn-save {
+      background: linear-gradient(135deg, #00897b, #004d40);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 32px;
+      font-size: 15px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: 0 4px 12px rgba(0,137,123,0.35);
+    }
+    .btn-save:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(0,137,123,0.45);
+    }
+    .btn-save:active { transform: none; }
+
+    .save-status {
+      font-size: 13px;
+      font-weight: 600;
+      color: #00897b;
+      opacity: 0;
+      transition: opacity 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .save-status.visible { opacity: 1; }
+
+    .btn-reset {
+      margin-right: auto;
+      background: none;
+      border: 1px solid #d0d7de;
+      border-radius: 8px;
+      padding: 10px 18px;
+      font-size: 13px;
+      font-family: inherit;
+      color: #7f8c9a;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn-reset:hover { border-color: #e53935; color: #e53935; }
+
+    /* ── Badge tag ────────────────────────────────────────── */
+    .badge-new {
+      font-size: 10px;
+      background: #ff6f00;
+      color: white;
+      padding: 2px 7px;
+      border-radius: 10px;
+      font-weight: 700;
+      margin-right: 4px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="header-logo">ض</div>
+    <div class="header-title">
+      <h1>إعدادات إضافة ضاد</h1>
+      <p>تخصيص تجربة التدقيق اللغوي العربي</p>
+    </div>
+    <span class="header-version">V2.1</span>
+  </div>
+
+  <div class="main">
+
+    <!-- ── Master Switch ── -->
+    <div class="card" id="masterCard">
+      <div class="card-title">
+        <div class="icon">⚡</div>
+        التحكم الرئيسي
+      </div>
+      <div class="setting-row">
+        <div class="setting-info">
+          <div class="setting-label">تفعيل الإضافة</div>
+          <div class="setting-desc">إيقاف هذا الخيار يعطّل جميع ميزات الإضافة كلياً على جميع المواقع حتى تعيد تفعيلها.</div>
+        </div>
+        <div class="toggle-wrapper">
+          <label class="switch">
+            <input type="checkbox" id="extensionEnabled" checked>
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Correction Settings ── -->
+    <div class="card" id="correctionCard">
+      <div class="card-title">
+        <div class="icon">✍️</div>
+        إعدادات التصحيح
+      </div>
+
+      <div class="setting-row">
+        <div class="setting-info">
+          <div class="setting-label">مستوى التصحيح</div>
+          <div class="setting-desc">يحدد مدى صرامة الذكاء الاصطناعي في تعديل النص — من تصحيح الأخطاء الواضحة فقط، إلى إعادة صياغة كاملة وفق الفصحى الرصينة.</div>
+          <div class="radio-group">
+            <div class="radio-pill">
+              <input type="radio" name="correctionLevel" id="level-strict" value="strict">
+              <label for="level-strict">🔴 صارم</label>
+            </div>
+            <div class="radio-pill">
+              <input type="radio" name="correctionLevel" id="level-normal" value="normal" checked>
+              <label for="level-normal">🟡 معتدل</label>
+            </div>
+            <div class="radio-pill">
+              <input type="radio" name="correctionLevel" id="level-light" value="light">
+              <label for="level-light">🟢 خفيف</label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="setting-row">
+        <div class="setting-info">
+          <div class="setting-label">كثافة التشكيل <span class="badge-new">جديد</span></div>
+          <div class="setting-desc">تحديد مستوى الحركات (الفتحة، الضمة، الكسرة) في النص المُصحَّح الناتج.</div>
+          <div class="radio-group">
+            <div class="radio-pill">
+              <input type="radio" name="tashkeelDensity" id="tashkeel-none" value="none" checked>
+              <label for="tashkeel-none">بدون تشكيل</label>
+            </div>
+            <div class="radio-pill">
+              <input type="radio" name="tashkeelDensity" id="tashkeel-endings" value="endings">
+              <label for="tashkeel-endings">آخر الكلمة فقط</label>
+            </div>
+            <div class="radio-pill">
+              <input type="radio" name="tashkeelDensity" id="tashkeel-partial" value="partial">
+              <label for="tashkeel-partial">جزئي</label>
+            </div>
+            <div class="radio-pill">
+              <input type="radio" name="tashkeelDensity" id="tashkeel-full" value="full">
+              <label for="tashkeel-full">تشكيل كامل</label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="setting-row">
+        <div class="setting-info">
+          <div class="setting-label">إظهار أسباب التصحيح</div>
+          <div class="setting-desc">تظهر تحت النص المصحح قائمة مفصّلة بأسباب كل تعديل لغوي. يمكن إخفاؤها لتجربة أكثر سلاسة.</div>
+        </div>
+        <div class="toggle-wrapper">
+          <label class="switch">
+            <input type="checkbox" id="showReasons" checked>
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Live Underline ── -->
+    <div class="card" id="liveCard">
+      <div class="card-title">
+        <div class="icon">🔴</div>
+        التدقيق الحي (Live Underlines) <span class="badge-new">تجريبي</span>
+      </div>
+      <div class="setting-row">
+        <div class="setting-info">
+          <div class="setting-label">خطوط التصحيح الحية</div>
+          <div class="setting-desc">يرسم خطوطاً حمراء متعرجة أسفل الأخطاء الإملائية مباشرةً أثناء الكتابة — بعد 2.5 ثانية من توقفك عن الكتابة. قد يستهلك رصيد Groq بشكل أسرع.</div>
+        </div>
+        <div class="toggle-wrapper">
+          <label class="switch">
+            <input type="checkbox" id="liveUnderline">
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Badge ── -->
+    <div class="card" id="badgeCard">
+      <div class="card-title">
+        <div class="icon">📍</div>
+        إعدادات الشارة (Badge)
+      </div>
+      <div class="setting-row">
+        <div class="setting-info">
+          <div class="setting-label">تذكّر موضع الشارة</div>
+          <div class="setting-desc">تحفظ الإضافة المكان الذي سحبت إليه الشارة (ض) وتضعها فيه تلقائياً في كل مرة — بدلاً من العودة إلى مكانها الافتراضي.</div>
+        </div>
+        <div class="toggle-wrapper">
+          <label class="switch">
+            <input type="checkbox" id="badgePositionMemory" checked>
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── API Configuration ── -->
+    <div class="card" id="apiCard">
+      <div class="card-title">
+        <div class="icon">🔑</div>
+        مفتاح الخادم (Groq API Key)
+      </div>
+      <div class="setting-row">
+        <div class="setting-info" style="width: 100%;">
+          <div class="setting-desc" style="margin-bottom: 10px;">
+            للعمل على الإضافة، يجب وضع مفتاح <a href="https://console.groq.com/keys" target="_blank" rel="noopener noreferrer" style="color:#00897b; font-weight:bold;">Groq API</a> الخص بك هنا. (الإضافة لن تعمل بدونه للحفاظ على خصوصيتك واستقلاليتك).
+          </div>
+          <input type="password" id="groqApiKey" placeholder="gsk_xxxxxxxxxxxxxxxxxxxxxx" style="width: 100%; padding: 10px 14px; border-radius: 8px; border: 1px solid #d0d7de; font-family: monospace; font-size: 14px;" />
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div style="text-align: center; margin-bottom: 20px;">
+    <a href="mailto:mahmoudelmohandes744@gmail.com?subject=الإبلاغ%20عن%20مشكلة%20في%20إضافة%20ضاد&body=مرحباً،%0A%0Aلقد%20واجهت%20المشكلة%20التالية:%0A1.%20%0A%0Aشكراً%20لكم." style="display: inline-block; padding: 10px 20px; background-color: #f5f7f9; border: 1px solid #d0d7de; border-radius: 8px; color: #d32f2f; text-decoration: none; font-weight: bold; font-size: 14px; transition: background 0.2s;">
+      🐞 الإبلاغ عن مشكلة
+    </a>
+  </div>
+
+  <div style="text-align: center; font-size: 13px; color: #7f8c9a; margin-bottom: 90px;">
+    &copy; 2026 ضاد (Dhad). تطوير محمود المهندس.  
+    <br><a href="https://www.paypal.com/paypalme/mohamedabdo1998" target="_blank" style="color: #00897b; text-decoration: none; font-weight: bold; display: inline-flex; align-items: center; gap: 4px; margin-top: 5px;">تبرع لدعم المشروع ☕</a>
+  </div>
+
+  <!-- ── Save bar ── -->
+  <div class="save-bar">
+    <button class="btn-save" id="saveBtn">حفظ الإعدادات</button>
+    <div class="save-status" id="saveStatus">✅ تم الحفظ بنجاح</div>
+    <button class="btn-reset" id="resetBtn">إعادة الضبط الافتراضي</button>
+  </div>
+
+  <script src="options.js" type="module"></script>
+</body>
+</html>

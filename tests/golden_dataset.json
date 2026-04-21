@@ -1,0 +1,92 @@
+[
+  {
+    "id": "easy_1",
+    "category": "simple",
+    "input": "انا رحت المدرسه",
+    "expected_corrections": ["أنا", "ذهبت", "المدرسة"],
+    "expected_route": "tier_1_light",
+    "expected_model": "gemma2-9b-it",
+    "tashkeel_density": "none"
+  },
+  {
+    "id": "easy_2",
+    "category": "simple",
+    "input": "السياره جميله جدا",
+    "expected_corrections": ["السيارة", "جميلة", "جداً"],
+    "expected_route": "tier_0_local",
+    "expected_model": "gemma2-9b-it",
+    "tashkeel_density": "none"
+  },
+  {
+    "id": "easy_3",
+    "category": "simple",
+    "input": "هاذا ولد مجتهد",
+    "expected_corrections": ["هذا"],
+    "expected_route": "tier_0_local",
+    "expected_model": "gemma2-9b-it",
+    "tashkeel_density": "none"
+  },
+  {
+    "id": "medium_1",
+    "category": "medium",
+    "input": "يا شباب احنا لازم نخلص الشغل ده النهارده عشان نسلمه بكره الصبح",
+    "expected_corrections": ["نحن", "يجب", "ننهي", "هذا", "اليوم", "لنسلمه", "غداً"],
+    "expected_route": "tier_1_light",
+    "expected_model": "gemma2-9b-it",
+    "tashkeel_density": "none"
+  },
+  {
+    "id": "medium_2",
+    "category": "medium",
+    "input": "شكرا لكم جميعا علي مجهوداتكم الجباره",
+    "expected_corrections": ["شكراً", "جميعاً", "على", "الجبارة"],
+    "expected_route": "tier_0_local",
+    "expected_model": "gemma2-9b-it",
+    "tashkeel_density": "none"
+  },
+  {
+    "id": "ambiguous_1",
+    "category": "ambiguous",
+    "input": "يعلم الناظر ما فعل",
+    "expected_corrections": ["يَعْلَمُ", "يُعْلِمُ"],
+    "expected_route": "tier_2_heavy",
+    "expected_model": "llama-3.3-70b-versatile",
+    "tashkeel_density": "full"
+  },
+  {
+    "id": "ambiguous_2",
+    "category": "ambiguous",
+    "input": "نستكشف العالم الجديد",
+    "expected_corrections": [],
+    "expected_route": "tier_2_heavy",
+    "expected_model": "llama-3.3-70b-versatile",
+    "tashkeel_density": "none"
+  },
+  {
+    "id": "hard_1",
+    "category": "hard",
+    "input": "في العصور القديمه كانت الحضارات تبني مجدها بالدم والحديد لاكن اليوم تبني الامم مجدها بالعلم والمعرفه والتطوير التكنولوجي السريع الذي يغزو العالم بلا رحمة و نحن الان نقف علي اعتاب مرحله جديده تختلف كليا عما عهدناه.",
+    "expected_corrections": ["القديمة", "لكن", "الأمم", "المعرفة", "نحن", "الآن", "على", "أعتاب", "مرحلة", "جديدة", "كلياً"],
+    "expected_route": "tier_2_heavy",
+    "expected_model": "llama-3.3-70b-versatile",
+    "tashkeel_density": "none"
+  },
+  {
+    "id": "no_change_1",
+    "category": "no_change",
+    "input": "هذا كتابٌ مفيدٌ يقرؤه الطلاب.",
+    "expected_corrections": [],
+    "expected_route": "tier_1_light",
+    "expected_model": "gemma2-9b-it",
+    "tashkeel_density": "none"
+  },
+  {
+    "id": "mixed_1",
+    "category": "mixed",
+    "input": "انا كتبت الـ code امبارح وكان فيه errors كتير 😅",
+    "expected_corrections": ["أنا", "كتبت", "الـ", "code", "أمس", "هناك", "أخطاء", "كثيرة"],
+    "expected_route": "tier_1_light",
+    "expected_model": "gemma2-9b-it",
+    "tashkeel_density": "none"
+  }
+]
